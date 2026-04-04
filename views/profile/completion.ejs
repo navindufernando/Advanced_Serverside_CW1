@@ -1,0 +1,66 @@
+<h2 class="mb-4"><i class="bi bi-check2-square"></i> Profile Completion Status</h2>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-center mb-4">
+          <div class="display-3 text-<%= completion.percentage === 100 ? 'success' : 'primary' %>">
+            <%= completion.percentage %>%
+          </div>
+          <div class="progress mb-3" style="height: 20px;">
+            <div class="progress-bar bg-<%= completion.percentage === 100 ? 'success' : 'primary' %>"
+                 style="width: <%= completion.percentage %>%"><%= completion.percentage %>%</div>
+          </div>
+          <p><%= completion.completedCount %> of <%= completion.totalSections %> sections completed</p>
+        </div>
+
+        <table class="table">
+          <thead><tr><th>Section</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><i class="bi bi-journal-text"></i> Biography</td>
+              <td><span class="badge bg-<%= completion.sections.biography ? 'success' : 'danger' %>"><%= completion.sections.biography ? 'Complete' : 'Incomplete' %></span></td>
+              <td><a href="/profile/edit" class="btn btn-sm btn-outline-primary">Edit</a></td>
+            </tr>
+            <tr>
+              <td><i class="bi bi-linkedin"></i> LinkedIn URL</td>
+              <td><span class="badge bg-<%= completion.sections.linkedin ? 'success' : 'danger' %>"><%= completion.sections.linkedin ? 'Complete' : 'Incomplete' %></span></td>
+              <td><a href="/profile/edit" class="btn btn-sm btn-outline-primary">Edit</a></td>
+            </tr>
+            <tr>
+              <td><i class="bi bi-image"></i> Profile Image</td>
+              <td><span class="badge bg-<%= completion.sections.profileImage ? 'success' : 'danger' %>"><%= completion.sections.profileImage ? 'Complete' : 'Incomplete' %></span></td>
+              <td><a href="/profile/edit" class="btn btn-sm btn-outline-primary">Upload</a></td>
+            </tr>
+            <tr>
+              <td><i class="bi bi-mortarboard"></i> Degrees</td>
+              <td><span class="badge bg-<%= completion.sections.degrees ? 'success' : 'danger' %>"><%= completion.sections.degrees ? 'Complete' : 'Incomplete' %></span></td>
+              <td><a href="/profile/degrees" class="btn btn-sm btn-outline-primary">Manage</a></td>
+            </tr>
+            <tr>
+              <td><i class="bi bi-patch-check"></i> Certifications</td>
+              <td><span class="badge bg-<%= completion.sections.certifications ? 'success' : 'danger' %>"><%= completion.sections.certifications ? 'Complete' : 'Incomplete' %></span></td>
+              <td><a href="/profile/certifications" class="btn btn-sm btn-outline-primary">Manage</a></td>
+            </tr>
+            <tr>
+              <td><i class="bi bi-card-checklist"></i> Licences</td>
+              <td><span class="badge bg-<%= completion.sections.licences ? 'success' : 'danger' %>"><%= completion.sections.licences ? 'Complete' : 'Incomplete' %></span></td>
+              <td><a href="/profile/licences" class="btn btn-sm btn-outline-primary">Manage</a></td>
+            </tr>
+            <tr>
+              <td><i class="bi bi-book"></i> Professional Courses</td>
+              <td><span class="badge bg-<%= completion.sections.courses ? 'success' : 'danger' %>"><%= completion.sections.courses ? 'Complete' : 'Incomplete' %></span></td>
+              <td><a href="/profile/courses" class="btn btn-sm btn-outline-primary">Manage</a></td>
+            </tr>
+            <tr>
+              <td><i class="bi bi-briefcase"></i> Employment History</td>
+              <td><span class="badge bg-<%= completion.sections.employment ? 'success' : 'danger' %>"><%= completion.sections.employment ? 'Complete' : 'Incomplete' %></span></td>
+              <td><a href="/profile/employments" class="btn btn-sm btn-outline-primary">Manage</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

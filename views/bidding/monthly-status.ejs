@@ -1,0 +1,18 @@
+<h2 class="mb-4"><i class="bi bi-calendar-month"></i> Monthly Limit Status</h2>
+<div class="row justify-content-center"><div class="col-md-6">
+  <div class="card shadow-sm"><div class="card-body text-center">
+    <div class="display-3"><%= status.currentWins %> / <%= status.maxWins %></div>
+    <p class="text-muted">Wins this calendar month</p>
+    <div class="progress mb-3" style="height: 25px;">
+      <div class="progress-bar bg-<%= status.currentWins >= status.maxWins ? 'danger' : 'info' %>"
+           style="width: <%= (status.currentWins / status.maxWins) * 100 %>%"><%= status.currentWins %> / <%= status.maxWins %></div>
+    </div>
+    <% if (status.allowed) { %>
+      <div class="alert alert-success"><i class="bi bi-check-circle"></i> You have <strong><%= status.remaining %></strong> slot(s) remaining this month.</div>
+    <% } else { %>
+      <div class="alert alert-danger"><i class="bi bi-x-circle"></i> <%= status.message %></div>
+    <% } %>
+    <p class="text-muted mt-3"><small>Each alumnus can be Alumni of the Day a maximum of 3 times per month. Attending a university event grants 1 additional slot (4th bid).</small></p>
+  </div></div>
+</div></div>
+<a href="/bidding" class="btn btn-outline-secondary mt-3"><i class="bi bi-arrow-left"></i> Back</a>

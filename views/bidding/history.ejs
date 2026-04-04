@@ -1,0 +1,29 @@
+<h2 class="mb-4"><i class="bi bi-clock-history"></i> Bid History</h2>
+<% if (bids && bids.length > 0) { %>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead><tr><th>Display Date</th><th>Amount</th><th>Status</th><th>Winner</th><th>Placed On</th></tr></thead>
+      <tbody>
+        <% bids.forEach(function(b) { %>
+          <tr>
+            <td><%= b.bidding_date %></td>
+            <td>£<%= parseFloat(b.amount).toFixed(2) %></td>
+            <td><span class="badge bg-<%= b.status === 'won' ? 'success' : b.status === 'lost' ? 'danger' : b.status === 'cancelled' ? 'secondary' : 'primary' %>"><%= b.status.toUpperCase() %></span></td>
+            <td><%= b.is_winner ? '🏆 Yes' : 'No' %></td>
+            <td><%= new Date(b.created_at).toLocaleString() %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <% if (totalPages > 1) { %>
+    <nav><ul class="pagination">
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <li class="page-item <%= currentPage === i ? 'active' : '' %>"><a class="page-link" href="/bidding/history?page=<%= i %>"><%= i %></a></li>
+      <% } %>
+    </ul></nav>
+  <% } %>
+<% } else { %>
+  <div class="alert alert-info">No bids placed yet.</div>
+<% } %>
+<a href="/bidding" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Bidding</a>

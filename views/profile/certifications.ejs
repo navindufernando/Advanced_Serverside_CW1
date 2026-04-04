@@ -1,0 +1,26 @@
+<h2 class="mb-4"><i class="bi bi-patch-check"></i> My Certifications</h2>
+<a href="/profile/certifications/add" class="btn btn-primary mb-3"><i class="bi bi-plus-lg"></i> Add Certification</a>
+<% if (certifications && certifications.length > 0) { %>
+  <div class="row">
+    <% certifications.forEach(function(c) { %>
+      <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title"><%= c.title %></h5>
+            <p class="text-muted"><%= c.issuing_organisation %></p>
+            <% if (c.completion_date) { %><p><small>Completed: <%= c.completion_date %></small></p><% } %>
+            <% if (c.url) { %><a href="<%= c.url %>" target="_blank" class="btn btn-sm btn-outline-info me-1"><i class="bi bi-link-45deg"></i></a><% } %>
+            <a href="/profile/certifications/<%= c.id %>/edit" class="btn btn-sm btn-outline-warning me-1"><i class="bi bi-pencil"></i></a>
+            <form action="/profile/certifications/<%= c.id %>/delete" method="POST">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" class="d-inline" onsubmit="return confirm('Delete?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% } else { %>
+  <div class="alert alert-info">No certifications added yet.</div>
+<% } %>
+<a href="/profile/dashboard" class="btn btn-outline-secondary mt-2"><i class="bi bi-arrow-left"></i> Back</a>

@@ -1,0 +1,42 @@
+<div class="text-center py-5">
+  <h1 class="display-4 mb-3"><i class="bi bi-mortarboard-fill text-primary"></i> Alumni Influencers</h1>
+  <p class="lead text-muted mb-4">University of Eastminster's Alumni Engagement Platform</p>
+  <p class="mb-4">Connecting students with successful alumni through an innovative bidding and showcase system.</p>
+
+  <div class="row justify-content-center mb-5">
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-person-badge display-4 text-primary"></i>
+          <h5 class="mt-3">Alumni Profiles</h5>
+          <p class="text-muted">Showcase your degrees, certifications, licences, and career journey</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-cash-coin display-4 text-warning"></i>
+          <h5 class="mt-3">Daily Bidding</h5>
+          <p class="text-muted">Bid to become the Alumni of the Day featured on the AR platform</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-code-slash display-4 text-info"></i>
+          <h5 class="mt-3">Developer API</h5>
+          <p class="text-muted">Access alumni data through our secure RESTful API</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% if (typeof isAuthenticated === 'undefined' || !isAuthenticated) { %>
+    <a href="/auth/register" class="btn btn-primary btn-lg me-2"><i class="bi bi-person-plus"></i> Register</a>
+    <a href="/auth/login" class="btn btn-outline-primary btn-lg"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+  <% } else { %>
+    <a href="/profile/dashboard" class="btn btn-primary btn-lg"><i class="bi bi-speedometer2"></i> Go to Dashboard</a>
+  <% } %>
+</div>

@@ -1,0 +1,129 @@
+<h2 class="mb-4"><i class="bi bi-cash-coin"></i> Bidding Dashboard</h2>
+
+<div class="row">
+  <!-- Current Bid Status -->
+  <div class="col-md-6 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-lightning"></i> Tomorrow's Slot</h5>
+      </div>
+      <div class="card-body">
+        <% if (bidStatus.hasBid) { %>
+          <div class="text-center mb-3">
+            <div class="display-6 text-<%= bidStatus.isWinning ? 'success' : 'warning' %>">
+              <i class="bi bi-<%= bidStatus.isWinning ? 'trophy' : 'exclamation-triangle' %>"></i>
+            </div>
+            <h4 class="<%= bidStatus.isWinning ? 'text-success' : 'text-warning' %>">
+              <%= bidStatus.isWinning ? 'You are WINNING!' : 'You are NOT winning' %>
+            </h4>
+            <p class="text-muted"><%= bidStatus.message %></p>
+          </div>
+
+          <div class="alert alert-light text-center">
+            <strong>Your Current Bid:</strong> £<%= parseFloat(bidStatus.amount).toFixed(2) %>
+          </div>
+
+          <!-- Update Bid Form (increase only) -->
+          <form action="/bidding/update" method="POST">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" class="mb-3">
+            <div class="input-group">
+              <span class="input-group-text">£</span>
+              <input type="number" class="form-control" name="amount" step="0.01"
+                     min="<%= parseFloat(bidStatus.amount) + 0.01 %>"
+                     placeholder="Enter higher amount" required>
+              <button type="submit" class="btn btn-warning"><i class="bi bi-arrow-up"></i> Increase Bid</button>
+            </div>
+            <small class="text-muted">You can only increase your bid, not decrease it.</small>
+          </form>
+
+          <!-- Cancel Bid -->
+          <form action="/bidding/cancel/<%= bidStatus.bidId %>" method="POST">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>"
+                onsubmit="return confirm('Are you sure you want to cancel your bid?')">
+            <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+              <i class="bi bi-x-circle"></i> Cancel Bid
+            </button>
+          </form>
+
+        <% } else { %>
+          <p class="text-muted text-center mb-3">You haven't placed a bid for tomorrow's featured slot yet.</p>
+
+          <!-- Place Bid Form -->
+          <form action="/bidding/place" method="POST">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+            <div class="input-group mb-3">
+              <span class="input-group-text">£</span>
+              <input type="number" class="form-control" name="amount" step="0.01" min="0.01"
+                     placeholder="Enter bid amount" required>
+              <button type="submit" class="btn btn-primary"><i class="bi bi-cash-coin"></i> Place Bid</button>
+            </div>
+          </form>
+
+          <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            <strong>Blind Bidding:</strong> You cannot see other bids. The highest bidder at 6 PM wins tomorrow's featured slot.
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly Status -->
+  <div class="col-md-6 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0"><i class="bi bi-calendar-month"></i> Monthly Limit Status</h5>
+      </div>
+      <div class="card-body">
+        <div class="text-center mb-3">
+          <div class="display-4"><%= monthlyLimit.currentWins %> / <%= monthlyLimit.maxWins %></div>
+          <p class="text-muted">Wins this month</p>
+        </div>
+        <div class="progress mb-3" style="height: 20px;">
+          <div class="progress-bar bg-<%= monthlyLimit.currentWins >= monthlyLimit.maxWins ? 'danger' : 'info' %>"
+               style="width: <%= (monthlyLimit.currentWins / monthlyLimit.maxWins) * 100 %>%">
+            <%= monthlyLimit.currentWins %> / <%= monthlyLimit.maxWins %>
+          </div>
+        </div>
+        <% if (monthlyLimit.allowed) { %>
+          <p class="text-success"><i class="bi bi-check-circle"></i> You can still bid (<%= monthlyLimit.remaining %> slots remaining)</p>
+        <% } else { %>
+          <p class="text-danger"><i class="bi bi-x-circle"></i> <%= monthlyLimit.message %></p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Bid History -->
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Bids</h5>
+  </div>
+  <div class="card-body">
+    <% if (history && history.length > 0) { %>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead><tr><th>Date</th><th>Amount</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody>
+            <% history.forEach(function(b) { %>
+              <tr>
+                <td><%= b.bidding_date %></td>
+                <td>£<%= parseFloat(b.amount).toFixed(2) %></td>
+                <td>
+                  <span class="badge bg-<%= b.status === 'won' ? 'success' : b.status === 'lost' ? 'danger' : b.status === 'cancelled' ? 'secondary' : 'primary' %>">
+                    <%= b.status.toUpperCase() %>
+                  </span>
+                </td>
+                <td><%= new Date(b.created_at).toLocaleDateString() %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+      <a href="/bidding/history" class="btn btn-outline-primary btn-sm">View Full History</a>
+    <% } else { %>
+      <p class="text-muted">No bids placed yet.</p>
+    <% } %>
+  </div>
+</div>

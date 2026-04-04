@@ -1,0 +1,21 @@
+<h2 class="mb-4"><i class="bi bi-briefcase"></i> Employment History</h2>
+<a href="/profile/employments/add" class="btn btn-primary mb-3"><i class="bi bi-plus-lg"></i> Add Employment</a>
+<% if (employments && employments.length > 0) { %>
+  <div class="row">
+    <% employments.forEach(function(e) { %>
+      <div class="col-md-6 mb-3">
+        <div class="card shadow-sm"><div class="card-body">
+            <h5><%= e.job_title %></h5><p class="text-muted"><%= e.company %></p>
+            <p><small><%= e.start_date %> – <%= e.is_current ? 'Present' : (e.end_date || 'N/A') %></small></p>
+            <% if (e.is_current) { %><span class="badge bg-success">Current</span><% } %>
+            <div class="mt-2">
+              <a href="/profile/employments/<%= e.id %>/edit" class="btn btn-sm btn-outline-warning me-1"><i class="bi bi-pencil"></i></a>
+              <form action="/profile/employments/<%= e.id %>/delete" method="POST">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" class="d-inline" onsubmit="return confirm('Delete?')"><button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+            </div>
+        </div></div>
+      </div>
+    <% }); %>
+  </div>
+<% } else { %><div class="alert alert-info">No employment history added yet.</div><% } %>
+<a href="/profile/dashboard" class="btn btn-outline-secondary mt-2"><i class="bi bi-arrow-left"></i> Back</a>

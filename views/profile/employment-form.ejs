@@ -1,0 +1,19 @@
+<h2 class="mb-4"><i class="bi bi-briefcase"></i> <%= title %></h2>
+<div class="row justify-content-center"><div class="col-md-8"><div class="card shadow-sm"><div class="card-body">
+<form action="<%= action %>" method="POST">
+          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+  <div class="mb-3"><label class="form-label">Job Title *</label><input type="text" class="form-control" name="job_title" required value="<%= item ? item.job_title : (formData.job_title || '') %>"></div>
+  <div class="mb-3"><label class="form-label">Company *</label><input type="text" class="form-control" name="company" required value="<%= item ? item.company : (formData.company || '') %>"></div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Start Date *</label><input type="date" class="form-control" name="start_date" required value="<%= item ? item.start_date : (formData.start_date || '') %>"></div>
+    <div class="col-md-6 mb-3"><label class="form-label">End Date</label><input type="date" class="form-control" name="end_date" id="end_date" value="<%= item ? item.end_date : (formData.end_date || '') %>"></div>
+  </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="is_current" name="is_current" value="1" <%= item && item.is_current ? 'checked' : '' %>
+    <label class="form-check-label" for="is_current">I currently work here</label>
+  </div>
+  <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="3"><%= item ? item.description : (formData.description || '') %></textarea></div>
+  <button type="submit" class="btn btn-success"><i class="bi bi-check-lg"></i> Save</button>
+  <a href="/profile/employments" class="btn btn-outline-secondary">Cancel</a>
+</form>
+</div></div></div></div>
