@@ -1,10 +1,9 @@
 import cron from 'node-cron';
 import biddingService from '../services/BiddingService.js';
-import profileRepository from '../repositories/ProfileRepository.js';
 import config from '../config/app.js';
 
 export function initCronJobs() {
- 
+  // Midnight winner selection
   cron.schedule('0 0 * * *', async () => {
     console.log('[CRON] Running midnight winner selection...');
     try {
@@ -21,10 +20,19 @@ export function initCronJobs() {
     timezone: 'Asia/Colombo'
   });
 
+  // Monthly reset on 1st of each month
   cron.schedule('0 0 1 * *', async () => {
     console.log('[CRON] Resetting monthly appearance counts...');
     try {
-      await profileRepository.resetMonthlyAppearanceCounts();
+      const { Profile } = await import('../models/index.js');
+      await Profile.update(
+        {
+          monthly_appearance_count: 0,
+          last_appearance_reset: new Date().toISOString().split('T')[0],
+          attended_university_event: false
+        },
+        { where: {} }
+      );
       console.log('[CRON] Monthly counts reset successfully.');
     } catch (error) {
       console.error('[CRON] Error resetting monthly counts:', error.message);
@@ -32,7 +40,7 @@ export function initCronJobs() {
   });
 
   console.log('[CRON] Scheduled jobs initialised:');
-  console.log('  - Bidding closes at 6 PM daily (enforced in BiddingService)');
+  console.log('  - Bidding closes at 6 PM daily');
   console.log('  - Winner selection at midnight daily');
   console.log('  - Monthly appearance reset on 1st of each month');
 }

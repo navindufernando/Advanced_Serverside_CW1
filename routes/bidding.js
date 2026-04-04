@@ -2,7 +2,7 @@ import express from 'express';
 const router = express.Router();
 import biddingController from '../controllers/BiddingController.js';
 import { isAuthenticated } from '../middlewares/auth.js';
-import bidValidation from '../middlewares/validation.js';
+import { bidValidation } from '../middlewares/validation.js';
 
 // All bidding routes require authentication
 router.use(isAuthenticated);
