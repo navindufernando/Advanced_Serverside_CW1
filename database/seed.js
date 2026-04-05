@@ -20,7 +20,7 @@ async function seed() {
 
     const users = await User.bulkCreate([
       {
-        email: 'john.doe@eastminster.ac.uk',
+        email: 'john.doe@westminster.ac.uk',
         password: hashedPassword,
         first_name: 'John',
         last_name: 'Doe',
@@ -28,7 +28,7 @@ async function seed() {
         role: 'alumni'
       },
       {
-        email: 'jane.smith@eastminster.ac.uk',
+        email: 'jane.smith@westminster.ac.uk',
         password: hashedPassword,
         first_name: 'Jane',
         last_name: 'Smith',
@@ -36,7 +36,7 @@ async function seed() {
         role: 'alumni'
       },
       {
-        email: 'admin@eastminster.ac.uk',
+        email: 'admin@westminster.ac.uk',
         password: hashedPassword,
         first_name: 'Admin',
         last_name: 'User',
@@ -44,7 +44,7 @@ async function seed() {
         role: 'admin'
       },
       {
-        email: 'dev@eastminster.ac.uk',
+        email: 'dev@westminster.ac.uk',
         password: hashedPassword,
         first_name: 'Developer',
         last_name: 'Account',
@@ -62,7 +62,7 @@ async function seed() {
         profile_image: '/uploads/profiles/default.png',
         current_job_title: 'Senior Software Engineer',
         current_company: 'Google',
-        phone: '+44 7700 900001',
+        phone: '+94 7700 900001',
         is_profile_complete: true
       },
       {
@@ -72,7 +72,7 @@ async function seed() {
         profile_image: '/uploads/profiles/default.png',
         current_job_title: 'Lead Data Scientist',
         current_company: 'DeepMind',
-        phone: '+44 7700 900002',
+        phone: '+94 7700 900002',
         is_profile_complete: true
       },
       { user_id: users[2].id },
@@ -183,10 +183,10 @@ async function seed() {
 
     console.log('\nSeed data created successfully!');
     console.log('\nTest accounts:');
-    console.log('  Alumni 1:  john.doe@eastminster.ac.uk / Test@1234');
-    console.log('  Alumni 2:  jane.smith@eastminster.ac.uk / Test@1234');
-    console.log('  Admin:     admin@eastminster.ac.uk / Test@1234');
-    console.log('  Developer: dev@eastminster.ac.uk / Test@1234');
+    console.log('  Alumni 1:  john.doe@westminster.ac.uk / Test@1234');
+    console.log('  Alumni 2:  jane.smith@westminster.ac.uk / Test@1234');
+    console.log('  Admin:     admin@westminster.ac.uk / Test@1234');
+    console.log('  Developer: dev@westminster.ac.uk / Test@1234');
     console.log(`  API Key:   alumni_api_${rawKey}`);
 
     process.exit(0);

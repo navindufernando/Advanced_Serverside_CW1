@@ -31,7 +31,7 @@ const config = {
   maxMonthlyWins: parseInt(process.env.MAX_MONTHLY_WINS) || 3,
   maxFileSize: parseInt(process.env.MAX_FILE_SIZE) || 5242880,
   allowedFileTypes: (process.env.ALLOWED_FILE_TYPES || 'image/jpeg,image/png,image/gif,image/webp').split(','),
-  universityDomain: process.env.UNIVERSITY_DOMAIN || 'eastminster.ac.uk'
+  universityDomain: process.env.UNIVERSITY_DOMAIN || 'westminster.ac.uk'
 };
 
 export default config;
