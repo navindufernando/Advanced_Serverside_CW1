@@ -16,7 +16,7 @@ const config = {
     port: parseInt(process.env.SMTP_PORT) || 587,
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
-    from: process.env.EMAIL_FROM || 'noreply@eastminster.ac.uk',
+    from: process.env.EMAIL_FROM || 'noreply@westminster.ac.uk',
     fromName: process.env.EMAIL_FROM_NAME || 'Alumni Influencers Platform'
   },
   bcryptSaltRounds: parseInt(process.env.BCRYPT_SALT_ROUNDS) || 12,

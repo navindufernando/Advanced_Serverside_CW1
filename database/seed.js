@@ -84,21 +84,21 @@ async function seed() {
         user_id: users[0].id,
         title: 'BSc Computer Science',
         institution: 'University of Eastminster',
-        url: 'https://eastminster.ac.uk/courses/cs',
+        url: 'https://westminster.ac.uk/courses/cs',
         completion_date: '2015-06-15'
       },
       {
         user_id: users[0].id,
         title: 'MSc Artificial Intelligence',
         institution: 'University of Eastminster',
-        url: 'https://eastminster.ac.uk/courses/ai',
+        url: 'https://westminster.ac.uk/courses/ai',
         completion_date: '2017-06-15'
       },
       {
         user_id: users[1].id,
         title: 'BSc Mathematics',
         institution: 'University of Eastminster',
-        url: 'https://eastminster.ac.uk/courses/math',
+        url: 'https://westminster.ac.uk/courses/math',
         completion_date: '2016-06-15'
       }
     ]);

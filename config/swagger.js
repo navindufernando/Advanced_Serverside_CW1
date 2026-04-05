@@ -7,7 +7,7 @@ const options = {
       title: 'Alumni Influencers Platform API',
       version: '1.0.0',
       description: 'REST API for the Alumni Influencers Platform. 45 endpoints covering authentication, profile management, blind bidding, API key management, and the public alumni-of-the-day endpoint.',
-      contact: { name: 'Alumni Influencers Support', email: 'support@eastminster.ac.uk' }
+      contact: { name: 'Alumni Influencers Support', email: 'support@westminster.ac.uk' }
     },
     servers: [{ url: process.env.BASE_URL || 'http://localhost:3000', description: 'Development server' }],
     components: {
@@ -34,10 +34,10 @@ const options = {
         get: { summary: 'Health check', tags: ['Health'], responses: { 200: { description: 'API running, DB connected' }, 503: { description: 'DB connection failed' } } }
       },
       '/api/v1/auth/register': {
-        post: { summary: 'Register new alumni', tags: ['Authentication'], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['email', 'password', 'first_name', 'last_name', 'confirm_password'], properties: { email: { type: 'string', example: 'user@eastminster.ac.uk' }, password: { type: 'string', example: 'SecurePass@123' }, first_name: { type: 'string', example: 'John' }, last_name: { type: 'string', example: 'Doe' }, confirm_password: { type: 'string', example: 'SecurePass@123' } } } } } }, responses: { 201: { description: 'Registered, verification email sent' }, 400: { description: 'Validation error' }, 409: { description: 'Email exists' } } }
+        post: { summary: 'Register new alumni', tags: ['Authentication'], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['email', 'password', 'first_name', 'last_name', 'confirm_password'], properties: { email: { type: 'string', example: 'user@westminster.ac.uk' }, password: { type: 'string', example: 'SecurePass@123' }, first_name: { type: 'string', example: 'John' }, last_name: { type: 'string', example: 'Doe' }, confirm_password: { type: 'string', example: 'SecurePass@123' } } } } } }, responses: { 201: { description: 'Registered, verification email sent' }, 400: { description: 'Validation error' }, 409: { description: 'Email exists' } } }
       },
       '/api/v1/auth/login': {
-        post: { summary: 'Login and get JWT token', tags: ['Authentication'], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['email', 'password'], properties: { email: { type: 'string', example: 'john.doe@eastminster.ac.uk' }, password: { type: 'string', example: 'Test@1234' } } } } } }, responses: { 200: { description: 'Login successful, JWT returned' }, 401: { description: 'Invalid credentials' } } }
+        post: { summary: 'Login and get JWT token', tags: ['Authentication'], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['email', 'password'], properties: { email: { type: 'string', example: 'john.doe@westminster.ac.uk' }, password: { type: 'string', example: 'Test@1234' } } } } } }, responses: { 200: { description: 'Login successful, JWT returned' }, 401: { description: 'Invalid credentials' } } }
       },
       '/api/v1/auth/verify-email/{token}': {
         get: { summary: 'Verify email with token', tags: ['Authentication'], parameters: [{ in: 'path', name: 'token', required: true, schema: { type: 'string' } }], responses: { 200: { description: 'Email verified' }, 400: { description: 'Invalid token' } } }
@@ -66,7 +66,7 @@ const options = {
       },
       '/api/v1/profiles/me/degrees': {
         get: { summary: 'List my degrees', tags: ['Degrees'], security: [{ BearerJWT: [] }], responses: { 200: { description: 'Array of degrees' } } },
-        post: { summary: 'Add a degree', tags: ['Degrees'], security: [{ BearerJWT: [] }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['title', 'institution'], properties: { title: { type: 'string', example: 'BSc Computer Science' }, institution: { type: 'string', example: 'University of Eastminster' }, url: { type: 'string', example: 'https://eastminster.ac.uk/courses/cs' }, completion_date: { type: 'string', format: 'date', example: '2020-06-15' } } } } } }, responses: { 201: { description: 'Degree added' } } }
+        post: { summary: 'Add a degree', tags: ['Degrees'], security: [{ BearerJWT: [] }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['title', 'institution'], properties: { title: { type: 'string', example: 'BSc Computer Science' }, institution: { type: 'string', example: 'University of Eastminster' }, url: { type: 'string', example: 'https://westminster.ac.uk/courses/cs' }, completion_date: { type: 'string', format: 'date', example: '2020-06-15' } } } } } }, responses: { 201: { description: 'Degree added' } } }
       },
       '/api/v1/profiles/me/degrees/{id}': {
         put: { summary: 'Update a degree', tags: ['Degrees'], security: [{ BearerJWT: [] }], parameters: [{ in: 'path', name: 'id', required: true, schema: { type: 'integer' } }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: { title: { type: 'string' }, institution: { type: 'string' }, url: { type: 'string' }, completion_date: { type: 'string', format: 'date' } } } } } }, responses: { 200: { description: 'Updated' }, 404: { description: 'Not found' } } },
