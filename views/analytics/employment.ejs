@@ -8,7 +8,9 @@
 <div class="row mb-4">
   <div class="col-lg-6 mb-4">
     <div class="card shadow-sm h-100">
-      <div class="card-header bg-primary text-white"><h5 class="mb-0"><i class="bi bi-pie-chart"></i> Employment by Company / Sector</h5></div>
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Employment by Company / Sector</h5>
+      </div>
       <div class="card-body chart-container-lg">
         <canvas id="sectorDoughnut"></canvas>
       </div>
@@ -17,7 +19,9 @@
 
   <div class="col-lg-6 mb-4">
     <div class="card shadow-sm h-100">
-      <div class="card-header bg-success text-white"><h5 class="mb-0"><i class="bi bi-building"></i> Top Employers (Current)</h5></div>
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0"><i class="bi bi-building"></i> Top Employers (Current)</h5>
+      </div>
       <div class="card-body chart-container-lg">
         <canvas id="employerBar"></canvas>
       </div>
@@ -28,7 +32,9 @@
 <div class="row mb-4">
   <div class="col-lg-8 mb-4">
     <div class="card shadow-sm h-100">
-      <div class="card-header"><h5 class="mb-0"><i class="bi bi-card-list"></i> Most Common Current Job Titles</h5></div>
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-card-list"></i> Most Common Current Job Titles</h5>
+      </div>
       <div class="card-body chart-container-lg">
         <canvas id="jobTitleHBar"></canvas>
       </div>
@@ -36,17 +42,19 @@
   </div>
   <div class="col-lg-4 mb-4">
     <div class="card shadow-sm h-100">
-      <div class="card-header"><h5 class="mb-0">Job Title Breakdown</h5></div>
+      <div class="card-header">
+        <h5 class="mb-0">Job Title Breakdown</h5>
+      </div>
       <div class="card-body" style="max-height:450px;overflow-y:auto;">
         <% if (jobTitles && jobTitles.length > 0) { %>
-          <% jobTitles.forEach(function(j, i) { %>
-            <div class="d-flex justify-content-between mb-2 p-2 bg-light rounded">
-              <span><%= i+1 %>. <%= j.job_title %></span>
-              <span class="badge bg-primary"><%= j.count %></span>
-            </div>
-          <% }); %>
+        <% jobTitles.forEach(function(j, i) { %>
+        <div class="d-flex justify-content-between mb-2 p-2 bg-light rounded">
+          <span><%= i+1 %>. <%= j.job_title %></span>
+          <span class="badge bg-primary"><%= j.count %></span>
+        </div>
+        <% }); %>
         <% } else { %>
-          <p class="text-muted">No employment data available.</p>
+        <p class="text-muted">No employment data available.</p>
         <% } %>
       </div>
     </div>
@@ -59,26 +67,95 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-const COLORS = ['#3498db','#e74c3c','#2ecc71','#f39c12','#9b59b6','#1abc9c','#e67e22','#34495e','#16a085','#c0392b','#2980b9','#8e44ad','#27ae60','#d35400','#7f8c8d'];
+  const COLORS = ['#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c', '#e67e22', '#34495e', '#16a085', '#c0392b', '#2980b9', '#8e44ad', '#27ae60', '#d35400', '#7f8c8d'];
 
-const sectorData = <%- JSON.stringify(employmentSectors || []) %>;
-new Chart(document.getElementById('sectorDoughnut'), {
-  type:'doughnut',
-  data:{ labels:sectorData.slice(0,10).map(s=>s.company), datasets:[{ data:sectorData.slice(0,10).map(s=>parseInt(s.count)), backgroundColor:COLORS, hoverOffset:8 }] },
-  options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{font:{size:11}} } } }
-});
+  const sectorData = <%- JSON.stringify(employmentSectors || []) %>;
+  new Chart(document.getElementById('sectorDoughnut'), {
+    type: 'doughnut',
+    data: {
+      labels: sectorData.slice(0, 10).map(s => s.company),
+      datasets: [{
+        data: sectorData.slice(0, 10).map(s => parseInt(s.count)),
+        backgroundColor: COLORS,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: {
+            font: {
+              size: 11
+            }
+          }
+        }
+      }
+    }
+  });
 
-const empData = <%- JSON.stringify(topEmployers || []) %>;
-new Chart(document.getElementById('employerBar'), {
-  type:'bar',
-  data:{ labels:empData.map(e=>e.company), datasets:[{ label:'Current Employees', data:empData.map(e=>parseInt(e.employeeCount)), backgroundColor:'#2ecc71', borderRadius:4 }] },
-  options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,ticks:{stepSize:1}}} }
-});
+  const empData = <%- JSON.stringify(topEmployers || []) %>;
+  new Chart(document.getElementById('employerBar'), {
+    type: 'bar',
+    data: {
+      labels: empData.map(e => e.company),
+      datasets: [{
+        label: 'Current Employees',
+        data: empData.map(e => parseInt(e.employeeCount)),
+        backgroundColor: '#2ecc71',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 1
+          }
+        }
+      }
+    }
+  });
 
-const jobData = <%- JSON.stringify(jobTitles || []) %>;
-new Chart(document.getElementById('jobTitleHBar'), {
-  type:'bar',
-  data:{ labels:jobData.map(j=>j.job_title), datasets:[{ label:'Count', data:jobData.map(j=>parseInt(j.count)), backgroundColor:'#3498db', borderRadius:4 }] },
-  options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true,ticks:{stepSize:1}}} }
-});
+  const jobData = <%- JSON.stringify(jobTitles || []) %>;
+  new Chart(document.getElementById('jobTitleHBar'), {
+    type: 'bar',
+    data: {
+      labels: jobData.map(j => j.job_title),
+      datasets: [{
+        label: 'Count',
+        data: jobData.map(j => parseInt(j.count)),
+        backgroundColor: '#3498db',
+        borderRadius: 4
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 1
+          }
+        }
+      }
+    }
+  });
 </script>
