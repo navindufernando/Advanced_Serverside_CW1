@@ -1,0 +1,96 @@
+<h2 class="mb-4"><i class="bi bi-people"></i> Alumni Directory</h2>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <form method="GET" action="/analytics/alumni" class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">Programme / Degree</label>
+        <input type="text" class="form-control" name="programme" value="<%= filters.programme || '' %>" placeholder="e.g. Computer Science">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">Graduation Year</label>
+        <input type="number" class="form-control" name="graduationYear" value="<%= filters.graduationYear || '' %>" placeholder="e.g. 2022" min="2000" max="2030">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">Industry / Sector</label>
+        <input type="text" class="form-control" name="industrySector" value="<%= filters.industrySector || '' %>" placeholder="e.g. Google">
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i> Search</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <p class="text-muted mb-0">Showing <%= alumni.length %> of <%= total %> alumni (Page <%= page %> of <%= totalPages %>)</p>
+  <div>
+    <a href="/analytics/export/alumni-csv?programme=<%= filters.programme || '' %>&graduationYear=<%= filters.graduationYear || '' %>&industrySector=<%= filters.industrySector || '' %>" class="btn btn-sm btn-outline-success"><i class="bi bi-download"></i> Export CSV</a>
+    <a href="/analytics/dashboard" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i> Dashboard</a>
+  </div>
+</div>
+
+<% if (alumni && alumni.length > 0) { %>
+  <div class="row">
+    <% alumni.forEach(function(a) { %>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <% if (a.profile && a.profile.profile_image) { %>
+                <img src="<%= a.profile.profile_image %>" alt="" class="rounded-circle me-3" width="50" height="50" style="object-fit:cover;">
+              <% } else { %>
+                <div class="bg-secondary rounded-circle me-3 d-flex align-items-center justify-content-center" style="width:50px;height:50px;">
+                  <i class="bi bi-person-fill text-white"></i>
+                </div>
+              <% } %>
+              <div>
+                <h6 class="mb-0"><%= a.first_name %> <%= a.last_name %></h6>
+                <small class="text-muted"><%= a.profile?.current_job_title || '' %><%= a.profile?.current_company ? ' at ' + a.profile.current_company : '' %></small>
+              </div>
+            </div>
+
+            <% if (a.degrees && a.degrees.length > 0) { %>
+              <p class="mb-1"><i class="bi bi-mortarboard text-primary"></i>
+                <% a.degrees.forEach(function(d, i) { %>
+                  <small><%= d.title %> (<%= d.institution %>)<%= i < a.degrees.length - 1 ? ', ' : '' %></small>
+                <% }); %>
+              </p>
+            <% } %>
+
+            <% if (a.employments && a.employments.length > 0) { %>
+              <p class="mb-1"><i class="bi bi-briefcase text-warning"></i>
+                <% var current = a.employments.find(e => e.is_current); %>
+                <% if (current) { %>
+                  <small><%= current.job_title %> at <%= current.company %></small>
+                <% } else { %>
+                  <small><%= a.employments[0].job_title %> at <%= a.employments[0].company %></small>
+                <% } %>
+              </p>
+            <% } %>
+
+            <% if (a.profile && a.profile.linkedin_url) { %>
+              <a href="<%= a.profile.linkedin_url %>" target="_blank" class="btn btn-sm btn-outline-primary mt-2"><i class="bi bi-linkedin"></i> LinkedIn</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+
+  <% if (totalPages > 1) { %>
+    <nav>
+      <ul class="pagination justify-content-center">
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <li class="page-item <%= page === i ? 'active' : '' %>">
+            <a class="page-link" href="/analytics/alumni?page=<%= i %>&programme=<%= filters.programme || '' %>&graduationYear=<%= filters.graduationYear || '' %>&industrySector=<%= filters.industrySector || '' %>"><%= i %></a>
+          </li>
+        <% } %>
+      </ul>
+    </nav>
+  <% } %>
+<% } else { %>
+  <div class="alert alert-info text-center">
+    <i class="bi bi-info-circle"></i> No alumni found matching your filters. Try broadening your search.
+  </div>
+<% } %>

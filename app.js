@@ -1,7 +1,3 @@
-/**
- * @author Hasantha Kariyawasam
- * @module 6COSC022W Advanced Server-Side Web Development
- */
 import dotenv from 'dotenv';
 dotenv.config();
 

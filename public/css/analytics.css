@@ -1,0 +1,45 @@
+/* Analytics Dashboard Styles */
+
+.stat-card {
+  border: none;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+.stat-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Chart containers need a fixed height for Chart.js to render properly */
+.chart-container {
+  position: relative;
+  height: 320px;
+}
+.chart-container-lg {
+  position: relative;
+  height: 400px;
+}
+
+/* Card hover effects */
+.card.shadow-sm {
+  transition: box-shadow 0.2s ease;
+}
+.card.shadow-sm:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08) !important;
+}

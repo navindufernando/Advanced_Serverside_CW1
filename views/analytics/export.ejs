@@ -1,0 +1,75 @@
+<h2 class="mb-4"><i class="bi bi-download"></i> Export Reports</h2>
+
+<div class="row justify-content-center">
+  <div class="col-md-10">
+    <div class="alert alert-info">
+      <i class="bi bi-info-circle"></i> Download analytics data in CSV or JSON format. You can apply filters before exporting.
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="bi bi-people"></i> Alumni Directory</h5>
+          </div>
+          <div class="card-body">
+            <p>Export all alumni profiles including degrees, certifications, licences, courses, and employment history.</p>
+            <p class="text-muted"><small>Contains: <%= overview.totalAlumni %> alumni records</small></p>
+            <a href="/analytics/export/alumni-csv" class="btn btn-primary w-100 mb-2">
+              <i class="bi bi-file-earmark-spreadsheet"></i> Download CSV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-danger text-white">
+            <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Skills Gap Report</h5>
+          </div>
+          <div class="card-body">
+            <p>Export top certifications, professional courses, and licences acquired by alumni post-graduation.</p>
+            <p class="text-muted"><small>Contains: <%= overview.totalCertifications %> certifications, <%= overview.totalCourses %> courses</small></p>
+            <a href="/analytics/export/skills-gap-csv" class="btn btn-danger w-100 mb-2">
+              <i class="bi bi-file-earmark-spreadsheet"></i> Download CSV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-success text-white">
+            <h5 class="mb-0"><i class="bi bi-briefcase"></i> Employment Report</h5>
+          </div>
+          <div class="card-body">
+            <p>Export employment data including top employers, job titles, and industry sectors.</p>
+            <p class="text-muted"><small>Contains: <%= overview.totalEmployments %> employment records</small></p>
+            <a href="/analytics/export/employment-csv" class="btn btn-success w-100 mb-2">
+              <i class="bi bi-file-earmark-spreadsheet"></i> Download CSV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="bi bi-file-code"></i> Full Analytics Report</h5>
+          </div>
+          <div class="card-body">
+            <p>Download the complete analytics dataset as a JSON file. Includes all charts data, overview stats, and trends.</p>
+            <p class="text-muted"><small>Comprehensive report with all metrics</small></p>
+            <a href="/analytics/export/full-report" class="btn btn-dark w-100 mb-2">
+              <i class="bi bi-file-earmark-code"></i> Download JSON
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-3">
+      <a href="/analytics/dashboard" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+    </div>
+  </div>
+</div>
