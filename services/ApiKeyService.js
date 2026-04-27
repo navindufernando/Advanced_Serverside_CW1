@@ -1,29 +1,32 @@
 import crypto from 'crypto';
 import config from '../config/app.js';
+import { CLIENT_PROFILES } from '../config/permissions.js';
 import apiKeyRepository from '../repositories/ApiKeyRepository.js';
 
 class ApiKeyService {
-  /**
-   * Generate a new API key for a user
-   * Creates a cryptographically random key with the platform prefix
-   */
-  async generateKey(userId, name) {
+
+  async generateKey(userId, name, clientType = 'ar_app') {
     const rawKey = crypto.randomBytes(32).toString('hex');
     const key = `${config.apiKeyPrefix}${rawKey}`;
+
+    // Look up the permission profile for the chosen client type
+    const profile = CLIENT_PROFILES[clientType];
+    if (!profile) {
+      throw new Error(`Invalid client type: ${clientType}. Choose from: ${Object.keys(CLIENT_PROFILES).join(', ')}`);
+    }
 
     const apiKey = await apiKeyRepository.create({
       user_id: userId,
       key,
       name: name || 'Default API Key',
+      client_type: clientType,
+      permissions: profile.permissions,
       is_active: true
     });
 
     return apiKey;
   }
 
-  /**
-   * Validate an API key and return associated user
-   */
   async validateKey(key) {
     const apiKey = await apiKeyRepository.findByKey(key);
     if (!apiKey) return null;
@@ -36,9 +39,7 @@ class ApiKeyService {
     return apiKey;
   }
 
-  /**
-   * Log an API access
-   */
+  
   async logAccess(apiKeyId, logData) {
     return await apiKeyRepository.createLog({
       api_key_id: apiKeyId,
@@ -46,28 +47,17 @@ class ApiKeyService {
     });
   }
 
-  /**
-   * Get all API keys for a user
-   */
   async getUserKeys(userId) {
     return await apiKeyRepository.findByUserId(userId);
   }
 
-  /**
-   * Get detailed statistics for an API key
-   */
   async getKeyStatistics(keyId) {
     return await apiKeyRepository.getKeyStatistics(keyId);
   }
 
-  /**
-   * Revoke an API key
-   */
   async revokeKey(keyId, userId) {
     const result = await apiKeyRepository.revokeKey(keyId, userId);
-    if (!result) {
-      throw new Error('API key not found or already revoked');
-    }
+    if (!result) throw new Error('API key not found or already revoked');
     return result;
   }
 
