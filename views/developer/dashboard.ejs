@@ -1,21 +1,72 @@
 <h2 class="mb-4"><i class="bi bi-key"></i> Developer Dashboard</h2>
 
-<!-- Generate New Key -->
+<!-- Generate New Key with Client Type -->
 <div class="card shadow-sm mb-4">
   <div class="card-header bg-dark text-white">
     <h5 class="mb-0"><i class="bi bi-plus-circle"></i> Generate New API Key</h5>
   </div>
   <div class="card-body">
     <form action="/developer/keys" method="POST">
-          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" class="row g-3">
-      <div class="col-md-8">
-        <input type="text" class="form-control" name="name" placeholder="API key name (e.g., AR Client Production)" required maxlength="100">
+      <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Key Name</label>
+          <input type="text" class="form-control" name="name" placeholder="e.g. AR Client Production" required maxlength="100">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Client Type</label>
+          <select name="client_type" class="form-select" required>
+            <option value="ar_app">Mobile AR App — read:alumni_of_day</option>
+            <option value="analytics_dashboard">Analytics Dashboard — read:alumni, read:analytics</option>
+            <option value="full_access">Full Access — all permissions</option>
+          </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100"><i class="bi bi-key"></i> Generate Key</button>
+        </div>
       </div>
-      <div class="col-md-4">
-        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-key"></i> Generate Key</button>
-      </div>
+      <small class="text-muted mt-2 d-block">
+        <strong>Permission Scoping:</strong> Each client type has specific permissions.
+        An Analytics Dashboard key cannot access AR endpoints, and vice versa.
+      </small>
     </form>
-    <small class="text-muted mt-2 d-block">Use this key as a Bearer token: <code>Authorization: Bearer your_api_key</code></small>
+  </div>
+</div>
+
+<!-- Permission Scope Reference -->
+<div class="card shadow-sm mb-4">
+  <div class="card-header">
+    <h5 class="mb-0"><i class="bi bi-shield-lock"></i> Permission Scopes Reference</h5>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-sm">
+        <thead>
+          <tr>
+            <th>Client Platform</th>
+            <th>Permissions</th>
+            <th>Cannot Access</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge bg-info">Analytics Dashboard</span></td>
+            <td><code>read:alumni</code>, <code>read:analytics</code></td>
+            <td>AR app endpoints (<code>/alumni-of-the-day</code>)</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-warning text-dark">Mobile AR App</span></td>
+            <td><code>read:alumni_of_day</code></td>
+            <td>Analytics endpoints (<code>/analytics/*</code>)</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-dark">Full Access</span></td>
+            <td>All permissions</td>
+            <td>Nothing restricted</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
 
@@ -26,38 +77,62 @@
   </div>
   <div class="card-body">
     <% if (apiKeys && apiKeys.length > 0) { %>
-      <div class="table-responsive">
-        <table class="table table-hover">
-          <thead><tr><th>Name</th><th>Key (prefix)</th><th>Status</th><th>Uses</th><th>Last Used</th><th>Created</th><th>Actions</th></tr></thead>
-          <tbody>
-            <% apiKeys.forEach(function(k) { %>
-              <tr class="<%= !k.is_active ? 'table-secondary' : '' %>">
-                <td><strong><%= k.name %></strong></td>
-                <td><code><%= k.key.substring(0, 20) %>...</code></td>
-                <td>
-                  <span class="badge bg-<%= k.is_active ? 'success' : 'danger' %>">
-                    <%= k.is_active ? 'Active' : 'Revoked' %>
-                  </span>
-                </td>
-                <td><%= k.usage_count %></td>
-                <td><%= k.last_used_at ? new Date(k.last_used_at).toLocaleString() : 'Never' %></td>
-                <td><%= new Date(k.created_at).toLocaleDateString() %></td>
-                <td>
-                  <a href="/developer/keys/<%= k.id %>/stats" class="btn btn-sm btn-outline-info me-1"><i class="bi bi-graph-up"></i> Stats</a>
-                  <% if (k.is_active) { %>
-                    <form action="/developer/keys/<%= k.id %>/revoke" method="POST">
-          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>" class="d-inline" onsubmit="return confirm('Revoke this key? This cannot be undone.')">
-                      <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i> Revoke</button>
-                    </form>
-                  <% } %>
-                </td>
-              </tr>
-            <% }); %>
-          </tbody>
-        </table>
-      </div>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Key (prefix)</th>
+            <th>Client Type</th>
+            <th>Permissions</th>
+            <th>Status</th>
+            <th>Uses</th>
+            <th>Last Used</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% apiKeys.forEach(function(k) { %>
+          <tr class="<%= !k.is_active ? 'table-secondary' : '' %>">
+            <td><strong><%= k.name %></strong></td>
+            <td><code><%= k.key.substring(0, 20) %>...</code></td>
+            <td>
+              <span class="badge bg-<%= k.client_type === 'analytics_dashboard' ? 'info' : k.client_type === 'full_access' ? 'dark' : 'warning' %> <%= k.client_type === 'ar_app' ? 'text-dark' : '' %>">
+                <%= k.client_type || 'ar_app' %>
+              </span>
+            </td>
+            <td>
+              <% if (k.permissions && Array.isArray(k.permissions)) { %>
+              <% k.permissions.forEach(function(p) { %>
+              <span class="badge bg-secondary me-1"><%= p %></span>
+              <% }); %>
+              <% } else { %>
+              <span class="text-muted">—</span>
+              <% } %>
+            </td>
+            <td>
+              <span class="badge bg-<%= k.is_active ? 'success' : 'danger' %>">
+                <%= k.is_active ? 'Active' : 'Revoked' %>
+              </span>
+            </td>
+            <td><%= k.usage_count %></td>
+            <td><%= k.last_used_at ? new Date(k.last_used_at).toLocaleString() : 'Never' %></td>
+            <td>
+              <a href="/developer/keys/<%= k.id %>/stats" class="btn btn-sm btn-outline-info me-1"><i class="bi bi-graph-up"></i></a>
+              <% if (k.is_active) { %>
+              <form action="/developer/keys/<%= k.id %>/revoke" method="POST" class="d-inline" onsubmit="return confirm('Revoke this key?')">
+                <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i></button>
+              </form>
+              <% } %>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
     <% } else { %>
-      <div class="alert alert-info"><i class="bi bi-info-circle"></i> No API keys generated yet. Create one above to access the API.</div>
+    <div class="alert alert-info"><i class="bi bi-info-circle"></i> No API keys generated yet.</div>
     <% } %>
   </div>
 </div>
