@@ -5,15 +5,16 @@ import apiProfileController from '../controllers/ApiProfileController.js';
 import apiBiddingController from '../controllers/ApiBiddingController.js';
 import apiDeveloperController from '../controllers/ApiDeveloperController.js';
 import apiPublicController from '../controllers/ApiPublicController.js';
+import apiAnalyticsController from '../controllers/ApiAnalyticsController.js';
 import { verifyJwt } from '../middlewares/auth.js';
-import { authenticateApiKey } from '../middlewares/apiAuth.js';
+import { authenticateApiKey, requirePermission } from '../middlewares/apiAuth.js';
 import upload from '../middlewares/upload.js';
 import * as v from '../middlewares/validation.js';
-
+ 
 //  Health
 router.get('/health', (req, res) => apiPublicController.healthCheck(req, res));
 
-// Auth 
+// Auth
 router.post('/auth/register', v.registerValidation, (req, res) => apiAuthController.register(req, res));
 router.post('/auth/login', v.loginValidation, (req, res) => apiAuthController.login(req, res));
 router.get('/auth/verify-email/:token', (req, res) => apiAuthController.verifyEmail(req, res));
@@ -46,7 +47,7 @@ router.post('/profiles/me/licences', verifyJwt, v.licenceValidation, (req, res) 
 router.put('/profiles/me/licences/:id', verifyJwt, v.licenceValidation, (req, res) => apiProfileController.updateLicence(req, res));
 router.delete('/profiles/me/licences/:id', verifyJwt, (req, res) => apiProfileController.deleteLicence(req, res));
 
-// Professional Courses 
+// Professional Courses
 router.get('/profiles/me/courses', verifyJwt, (req, res) => apiProfileController.getCourses(req, res));
 router.post('/profiles/me/courses', verifyJwt, v.professionalCourseValidation, (req, res) => apiProfileController.addCourse(req, res));
 router.put('/profiles/me/courses/:id', verifyJwt, v.professionalCourseValidation, (req, res) => apiProfileController.updateCourse(req, res));
@@ -74,7 +75,78 @@ router.post('/developer/keys', verifyJwt, v.apiKeyValidation, (req, res) => apiD
 router.get('/developer/keys/:id/stats', verifyJwt, (req, res) => apiDeveloperController.getKeyStats(req, res));
 router.post('/developer/keys/:id/revoke', verifyJwt, (req, res) => apiDeveloperController.revokeKey(req, res));
 
-// Public API (API Key protected - for AR/external clients)
-router.get('/alumni-of-the-day', authenticateApiKey, (req, res) => apiPublicController.getAlumniOfTheDay(req, res));
+// Public API API Key protected
+
+// Alumni of the Day — requires 'read:alumni_of_day' scope
+router.get('/alumni-of-the-day',
+  authenticateApiKey,
+  requirePermission('read:alumni_of_day'),
+  (req, res) => apiPublicController.getAlumniOfTheDay(req, res)
+);
+
+// Analytics API API Key protected
+
+// Overview — requires 'read:analytics' scope
+router.get('/analytics/overview',
+  authenticateApiKey,
+  requirePermission('read:analytics'),
+  (req, res) => apiAnalyticsController.getOverview(req, res)
+);
+
+// Skills gap — requires 'read:analytics' scope
+router.get('/analytics/skills-gap',
+  authenticateApiKey,
+  requirePermission('read:analytics'),
+  (req, res) => apiAnalyticsController.getSkillsGap(req, res)
+);
+
+// Employment sectors — requires 'read:analytics' scope
+router.get('/analytics/employment-sectors',
+  authenticateApiKey,
+  requirePermission('read:analytics'),
+  (req, res) => apiAnalyticsController.getEmploymentSectors(req, res)
+);
+
+// Job titles — requires 'read:analytics' scope
+router.get('/analytics/job-titles',
+  authenticateApiKey,
+  requirePermission('read:analytics'),
+  (req, res) => apiAnalyticsController.getJobTitles(req, res)
+);
+
+// Top employers — requires 'read:analytics' scope
+router.get('/analytics/top-employers',
+  authenticateApiKey,
+  requirePermission('read:analytics'),
+  (req, res) => apiAnalyticsController.getTopEmployers(req, res)
+);
+
+// Degree distribution — requires 'read:analytics' scope
+router.get('/analytics/degree-distribution',
+  authenticateApiKey,
+  requirePermission('read:analytics'),
+  (req, res) => apiAnalyticsController.getDegreeDistribution(req, res)
+);
+
+// Certification trends — requires 'read:analytics' scope
+router.get('/analytics/certifications',
+  authenticateApiKey,
+  requirePermission('read:analytics'),
+  (req, res) => apiAnalyticsController.getCertificationTrends(req, res)
+);
+
+// Course trends — requires 'read:analytics' scope
+router.get('/analytics/courses-trend',
+  authenticateApiKey,
+  requirePermission('read:analytics'),
+  (req, res) => apiAnalyticsController.getCourseTrends(req, res)
+);
+
+// Alumni directory — requires 'read:alumni' scope (Analytics Dashboard)
+router.get('/analytics/alumni',
+  authenticateApiKey,
+  requirePermission('read:alumni'),
+  (req, res) => apiAnalyticsController.getAlumniDirectory(req, res)
+);
 
 export default router;

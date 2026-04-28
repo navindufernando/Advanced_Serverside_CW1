@@ -25,6 +25,21 @@ const ApiKey = sequelize.define('ApiKey', {
     allowNull: false,
     comment: 'Friendly name for the API key'
   },
+
+  
+  client_type: {
+    type: DataTypes.ENUM('analytics_dashboard', 'ar_app', 'full_access'),
+    defaultValue: 'ar_app',
+    allowNull: false,
+    comment: 'Client application type — controls default permission scope'
+  },
+
+  permissions: {
+    type: DataTypes.JSON,
+    defaultValue: ['read:alumni_of_day'],
+    allowNull: false,
+    comment: 'Scoped permissions granted to this key'
+  },
   is_active: {
     type: DataTypes.BOOLEAN,
     defaultValue: true
