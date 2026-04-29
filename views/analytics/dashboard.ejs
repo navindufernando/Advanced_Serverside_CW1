@@ -11,19 +11,15 @@
 <div class="card shadow-sm mb-4">
   <div class="card-body">
     <form method="GET" action="/analytics/dashboard" class="row g-3 align-items-end">
-      <div class="col-md-3">
+      <div class="col-md-4">
         <label class="form-label fw-semibold">Programme / Degree</label>
         <input type="text" class="form-control" name="programme" value="<%= filters.programme || '' %>" placeholder="e.g. Computer Science">
       </div>
-      <div class="col-md-3">
+      <div class="col-md-4">
         <label class="form-label fw-semibold">Graduation Year</label>
         <input type="number" class="form-control" name="graduationYear" value="<%= filters.graduationYear || '' %>" placeholder="e.g. 2022" min="2000" max="2030">
       </div>
-      <div class="col-md-3">
-        <label class="form-label fw-semibold">Industry / Sector</label>
-        <input type="text" class="form-control" name="industrySector" value="<%= filters.industrySector || '' %>" placeholder="e.g. Technology">
-      </div>
-      <div class="col-md-3">
+      <div class="col-md-4">
         <button type="submit" class="btn btn-primary w-100"><i class="bi bi-funnel"></i> Apply Filters</button>
       </div>
     </form>
@@ -154,7 +150,7 @@
       </div>
     </div>
   </div>
-  
+
   <div class="col-lg-6 mb-4">
     <div class="card shadow-sm h-100">
       <div class="card-header">
