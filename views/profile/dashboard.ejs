@@ -1,71 +1,76 @@
-<h2 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h2>
+<div class="greeting-banner">
+  <h2><i class="bi bi-sun"></i> Welcome back, <%= typeof currentUser !== 'undefined' ? currentUser.firstName : '' %>!</h2>
+  <p>Manage your alumni profile, track your bids, and explore university analytics.</p>
+</div>
 
 <div class="row">
-  <!-- Profile Completion Card -->
   <div class="col-md-4 mb-4">
-    <div class="card shadow-sm h-100">
-      <div class="card-body text-center">
-        <h5 class="card-title">Profile Completion</h5>
-        <div class="display-4 text-primary mb-2"><%= completion.percentage %>%</div>
-        <div class="progress mb-3" style="height: 10px;">
-          <div class="progress-bar bg-<%= completion.percentage === 100 ? 'success' : 'primary' %>"
-               style="width: <%= completion.percentage %>%"></div>
+    <div class="card h-100">
+      <div class="card-body text-center" style="padding:2rem 1.5rem;">
+        <div style="position:relative;width:100px;height:100px;margin:0 auto 1rem;">
+          <svg viewBox="0 0 36 36" style="transform:rotate(-90deg);width:100px;height:100px;">
+            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#E2E8F0" stroke-width="2.5" />
+            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="<%= completion.percentage === 100 ? '#10B981' : '#4F46E5' %>" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="<%= completion.percentage %>, 100" />
+          </svg>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.5rem;font-weight:800;color:var(--text-primary);">
+            <%= completion.percentage %>%
+          </div>
         </div>
-        <p class="text-muted"><%= completion.completedCount %> of <%= completion.totalSections %> sections completed</p>
-        <a href="/profile/completion" class="btn btn-outline-primary btn-sm">View Details</a>
+        <h6 style="font-weight:700;font-size:0.9rem;">Profile Completion</h6>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem;"><%= completion.completedCount %> of <%= completion.totalSections %> sections</p>
+        <a href="/profile/completion" class="btn btn-sm btn-outline-primary">View Details</a>
       </div>
     </div>
   </div>
 
-  <!-- Quick Links -->
   <div class="col-md-8 mb-4">
-    <div class="card shadow-sm h-100">
+    <div class="card h-100">
       <div class="card-body">
-        <h5 class="card-title">Quick Actions</h5>
+        <h6 style="font-weight:700;margin-bottom:1rem;font-size:0.9rem;">Quick Actions</h6>
         <div class="row g-2">
-          <div class="col-6 col-md-4">
-            <a href="/profile/edit" class="btn btn-outline-secondary w-100 mb-2">
-              <i class="bi bi-person-gear"></i><br>Edit Profile
+          <div class="col-4 col-md-4">
+            <a href="/profile/edit" class="quick-action">
+              <i class="bi bi-person-gear"></i> Edit Profile
             </a>
           </div>
-          <div class="col-6 col-md-4">
-            <a href="/profile/degrees" class="btn btn-outline-secondary w-100 mb-2">
-              <i class="bi bi-mortarboard"></i><br>Degrees
+          <div class="col-4 col-md-4">
+            <a href="/profile/degrees" class="quick-action">
+              <i class="bi bi-mortarboard"></i> Degrees
             </a>
           </div>
-          <div class="col-6 col-md-4">
-            <a href="/profile/certifications" class="btn btn-outline-secondary w-100 mb-2">
-              <i class="bi bi-patch-check"></i><br>Certifications
+          <div class="col-4 col-md-4">
+            <a href="/profile/certifications" class="quick-action">
+              <i class="bi bi-patch-check"></i> Certifications
             </a>
           </div>
-          <div class="col-6 col-md-4">
-            <a href="/profile/licences" class="btn btn-outline-secondary w-100 mb-2">
-              <i class="bi bi-card-checklist"></i><br>Licences
+          <div class="col-4 col-md-4">
+            <a href="/profile/licences" class="quick-action">
+              <i class="bi bi-card-checklist"></i> Licences
             </a>
           </div>
-          <div class="col-6 col-md-4">
-            <a href="/profile/courses" class="btn btn-outline-secondary w-100 mb-2">
-              <i class="bi bi-book"></i><br>Courses
+          <div class="col-4 col-md-4">
+            <a href="/profile/courses" class="quick-action">
+              <i class="bi bi-book"></i> Courses
             </a>
           </div>
-          <div class="col-6 col-md-4">
-            <a href="/profile/employments" class="btn btn-outline-secondary w-100 mb-2">
-              <i class="bi bi-briefcase"></i><br>Employment
+          <div class="col-4 col-md-4">
+            <a href="/profile/employments" class="quick-action">
+              <i class="bi bi-briefcase"></i> Employment
             </a>
           </div>
-          <div class="col-6 col-md-4">
-            <a href="/bidding" class="btn btn-outline-warning w-100 mb-2">
-              <i class="bi bi-cash-coin"></i><br>Bidding
+          <div class="col-4 col-md-4">
+            <a href="/bidding" class="quick-action" style="border-color:var(--accent);">
+              <i class="bi bi-lightning-charge-fill" style="color:var(--accent);"></i> Bidding
             </a>
           </div>
-          <div class="col-6 col-md-4">
-            <a href="/developer" class="btn btn-outline-info w-100 mb-2">
-              <i class="bi bi-key"></i><br>API Keys
+          <div class="col-4 col-md-4">
+            <a href="/analytics/dashboard" class="quick-action" style="border-color:var(--info);">
+              <i class="bi bi-bar-chart-fill" style="color:var(--info);"></i> Analytics
             </a>
           </div>
-          <div class="col-6 col-md-4">
-            <a href="/api-docs" class="btn btn-outline-dark w-100 mb-2" target="_blank">
-              <i class="bi bi-file-code"></i><br>API Docs
+          <div class="col-4 col-md-4">
+            <a href="/api-docs" target="_blank" class="quick-action" style="border-color:var(--text-muted);">
+              <i class="bi bi-file-code" style="color:var(--text-muted);"></i> API Docs
             </a>
           </div>
         </div>
@@ -74,53 +79,62 @@
   </div>
 </div>
 
-<!-- Profile Summary -->
 <div class="row">
   <div class="col-md-4 mb-4">
-    <div class="card shadow-sm">
-      <div class="card-body text-center">
+    <div class="card h-100">
+      <div class="card-body text-center" style="padding:2rem;">
         <% if (profile && profile.profile_image) { %>
-          <img src="<%= profile.profile_image %>" alt="Profile" class="rounded-circle mb-3" width="120" height="120" style="object-fit:cover;">
+        <img src="<%= profile.profile_image %>" alt="Profile" class="profile-avatar mb-3">
         <% } else { %>
-          <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:120px;height:120px;">
-            <i class="bi bi-person-fill text-white" style="font-size:3rem;"></i>
-          </div>
+        <div class="profile-placeholder-lg mb-3 mx-auto">
+          <i class="bi bi-person-fill text-white" style="font-size:2.5rem;"></i>
+        </div>
         <% } %>
-        <h5><%= typeof currentUser !== 'undefined' ? currentUser.firstName + ' ' + currentUser.lastName : '' %></h5>
+        <h5 style="font-weight:800;font-size:1.1rem;margin-bottom:0.25rem;">
+          <%= typeof currentUser !== 'undefined' ? currentUser.firstName + ' ' + currentUser.lastName : '' %>
+        </h5>
         <% if (profile && profile.current_job_title) { %>
-          <p class="text-muted"><%= profile.current_job_title %><%= profile.current_company ? ' at ' + profile.current_company : '' %></p>
+        <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:0.75rem;">
+          <%= profile.current_job_title %><%= profile.current_company ? ' at ' + profile.current_company : '' %>
+        </p>
         <% } %>
         <% if (profile && profile.linkedin_url) { %>
-          <a href="<%= profile.linkedin_url %>" target="_blank" class="btn btn-sm btn-outline-primary">
-            <i class="bi bi-linkedin"></i> LinkedIn
-          </a>
+        <a href="<%= profile.linkedin_url %>" target="_blank" class="btn btn-sm btn-outline-primary">
+          <i class="bi bi-linkedin"></i> LinkedIn
+        </a>
         <% } %>
       </div>
     </div>
   </div>
 
   <div class="col-md-8 mb-4">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h5>About</h5>
-        <p><%= profile && profile.biography ? profile.biography : 'No biography added yet.' %></p>
+    <div class="card h-100">
+      <div class="card-body" style="padding:1.5rem;">
+        <h6 style="font-weight:700;font-size:0.9rem;margin-bottom:1rem;"><i class="bi bi-journal-text"></i> About</h6>
+        <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.7;">
+          <%= profile && profile.biography ? profile.biography : 'No biography added yet. Click Edit Profile to add one.' %>
+        </p>
 
         <% if (degrees && degrees.length > 0) { %>
-          <h6 class="mt-3"><i class="bi bi-mortarboard"></i> Degrees (<%= degrees.length %>)</h6>
-          <ul class="list-unstyled">
-            <% degrees.forEach(function(d) { %>
-              <li><strong><%= d.title %></strong> - <%= d.institution %></li>
-            <% }); %>
-          </ul>
+        <h6 style="font-weight:700;font-size:0.85rem;margin-top:1.25rem;margin-bottom:0.5rem;">
+          <i class="bi bi-mortarboard-fill" style="color:var(--primary);"></i> Degrees (<%= degrees.length %>)
+        </h6>
+        <% degrees.forEach(function(d) { %>
+        <div style="font-size:0.85rem;padding:0.35rem 0;color:var(--text-secondary);">
+          <strong style="color:var(--text-primary);"><%= d.title %></strong> — <%= d.institution %>
+        </div>
+        <% }); %>
         <% } %>
 
         <% if (certifications && certifications.length > 0) { %>
-          <h6 class="mt-3"><i class="bi bi-patch-check"></i> Certifications (<%= certifications.length %>)</h6>
-          <ul class="list-unstyled">
-            <% certifications.forEach(function(c) { %>
-              <li><strong><%= c.title %></strong> - <%= c.issuing_organisation %></li>
-            <% }); %>
-          </ul>
+        <h6 style="font-weight:700;font-size:0.85rem;margin-top:1.25rem;margin-bottom:0.5rem;">
+          <i class="bi bi-patch-check-fill" style="color:var(--success);"></i> Certifications (<%= certifications.length %>)
+        </h6>
+        <% certifications.forEach(function(c) { %>
+        <div style="font-size:0.85rem;padding:0.35rem 0;color:var(--text-secondary);">
+          <strong style="color:var(--text-primary);"><%= c.title %></strong> — <%= c.issuing_organisation %>
+        </div>
+        <% }); %>
         <% } %>
       </div>
     </div>
