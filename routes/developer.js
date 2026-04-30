@@ -4,9 +4,9 @@ import developerController from "../controllers/DeveloperController.js";
 import { isAuthenticated, hasRole } from "../middlewares/auth.js";
 import { apiKeyValidation } from "../middlewares/validation.js";
 
-// All developer routes require authentication AND developer/admin role
+// All developer routes require authentication AND developer role
 router.use(isAuthenticated);
-router.use(hasRole("developer", "admin"));
+router.use(hasRole("developer"));
 
 // Developer dashboard - list API keys
 router.get("/", (req, res) => developerController.getDashboard(req, res));

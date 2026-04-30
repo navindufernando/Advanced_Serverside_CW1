@@ -14,8 +14,6 @@ import {
 
 // All profile routes require authentication
 router.use(isAuthenticated);
-
-// Dashboard is accessible to ALL authenticated users (alumni, developer)
 router.get("/dashboard", (req, res) =>
   profileController.getDashboard(req, res)
 );

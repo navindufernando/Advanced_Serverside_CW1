@@ -56,7 +56,7 @@
           </li>
 
           <%/* DEVELOPER-ONLY: API Keys and API Docs */%>
-          <% if (typeof currentUser !== 'undefined' && currentUser && (currentUser.role === 'developer' || currentUser.role === 'admin')) { %>
+          <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'developer') { %>
           <li class="nav-item">
             <a class="nav-link" href="/developer"><i class="bi bi-braces"></i> API Keys</a>
           </li>
