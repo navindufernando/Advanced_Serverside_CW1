@@ -1,47 +1,56 @@
-import { Bid, User, Profile } from '../models/index.js';
-import { Op, literal } from 'sequelize';
+import { Bid, User, Profile } from "../models/index.js";
+import { Op, literal } from "sequelize";
 
 class BidRepository {
   async create(bidData) {
     return await Bid.create(bidData);
   }
+
   async findUserBidForDate(userId, biddingDate) {
     return await Bid.findOne({
       where: {
         user_id: userId,
         bidding_date: biddingDate,
-        status: { [Op.ne]: 'cancelled' }
-      }
+        status: { [Op.ne]: "cancelled" },
+      },
+    });
+  }
+
+  async deleteCancelledBidsForDate(userId, biddingDate) {
+    return await Bid.destroy({
+      where: {
+        user_id: userId,
+        bidding_date: biddingDate,
+        status: "cancelled",
+      },
     });
   }
 
   async findHighestBidForDate(biddingDate) {
     return await Bid.findOne({
-      where: {
-        bidding_date: biddingDate,
-        status: 'active'
-      },
-      order: [['amount', 'DESC']],
-      include: [{
-        model: User,
-        as: 'user',
-        attributes: ['id', 'first_name', 'last_name', 'email']
-      }]
+      where: { bidding_date: biddingDate, status: "active" },
+      order: [["amount", "DESC"]],
+      include: [
+        {
+          model: User,
+          as: "user",
+          attributes: ["id", "first_name", "last_name", "email"],
+        },
+      ],
     });
   }
 
   async findAllBidsForDate(biddingDate) {
     return await Bid.findAll({
-      where: {
-        bidding_date: biddingDate,
-        status: 'active'
-      },
-      order: [['amount', 'DESC']],
-      include: [{
-        model: User,
-        as: 'user',
-        attributes: ['id', 'first_name', 'last_name']
-      }]
+      where: { bidding_date: biddingDate, status: "active" },
+      order: [["amount", "DESC"]],
+      include: [
+        {
+          model: User,
+          as: "user",
+          attributes: ["id", "first_name", "last_name"],
+        },
+      ],
     });
   }
 
@@ -54,25 +63,25 @@ class BidRepository {
   async cancelBid(bidId, userId) {
     const bid = await Bid.findOne({ where: { id: bidId, user_id: userId } });
     if (!bid) return null;
-    return await bid.update({ status: 'cancelled', cancelled_at: new Date() });
+    return await bid.update({ status: "cancelled", cancelled_at: new Date() });
   }
 
   async markAsWinner(bidId) {
     return await Bid.update(
-      { status: 'won', is_winner: true },
+      { status: "won", is_winner: true },
       { where: { id: bidId } }
     );
   }
 
   async markLosers(biddingDate, winnerBidId) {
     return await Bid.update(
-      { status: 'lost' },
+      { status: "lost" },
       {
         where: {
           bidding_date: biddingDate,
-          status: 'active',
-          id: { [Op.ne]: winnerBidId }
-        }
+          status: "active",
+          id: { [Op.ne]: winnerBidId },
+        },
       }
     );
   }
@@ -87,9 +96,9 @@ class BidRepository {
     const { page = 1, limit = 20 } = options;
     return await Bid.findAndCountAll({
       where: { user_id: userId },
-      order: [['created_at', 'DESC']],
+      order: [["created_at", "DESC"]],
       limit,
-      offset: (page - 1) * limit
+      offset: (page - 1) * limit,
     });
   }
 
@@ -101,24 +110,26 @@ class BidRepository {
     return await Bid.count({
       where: {
         user_id: userId,
-        status: 'won',
+        status: "won",
         bidding_date: {
           [Op.between]: [
-            firstDayOfMonth.toISOString().split('T')[0],
-            lastDayOfMonth.toISOString().split('T')[0]
-          ]
-        }
-      }
+            firstDayOfMonth.toISOString().split("T")[0],
+            lastDayOfMonth.toISOString().split("T")[0],
+          ],
+        },
+      },
     });
   }
 
   async findById(id) {
     return await Bid.findByPk(id, {
-      include: [{
-        model: User,
-        as: 'user',
-        attributes: ['id', 'first_name', 'last_name', 'email']
-      }]
+      include: [
+        {
+          model: User,
+          as: "user",
+          attributes: ["id", "first_name", "last_name", "email"],
+        },
+      ],
     });
   }
 }
