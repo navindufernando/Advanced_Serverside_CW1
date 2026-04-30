@@ -1,10 +1,9 @@
-import bidRepository from '../repositories/BidRepository.js';
-import profileRepository from '../repositories/ProfileRepository.js';
-import emailService from './EmailService.js';
-import config from '../config/app.js';
+import bidRepository from "../repositories/BidRepository.js";
+import profileRepository from "../repositories/ProfileRepository.js";
+import emailService from "./EmailService.js";
+import config from "../config/app.js";
 
 class BiddingService {
-
   async placeBid(userId, amount) {
     // Check if bidding is still open and before 6 PM cutoff
     this._checkBiddingOpen();
@@ -17,50 +16,66 @@ class BiddingService {
       throw new Error(canBid.message);
     }
 
-    // Check if user already has a bid for this date
-    const existingBid = await bidRepository.findUserBidForDate(userId, tomorrow);
+    // Check if user already has an active bid for this date
+    const existingBid = await bidRepository.findUserBidForDate(
+      userId,
+      tomorrow
+    );
     if (existingBid) {
-      throw new Error('You already have an active bid for tomorrow. Use the update option to increase your bid.');
+      throw new Error(
+        "You already have an active bid for tomorrow. Use the update option to increase your bid."
+      );
     }
 
     if (amount <= 0) {
-      throw new Error('Bid amount must be greater than zero');
+      throw new Error("Bid amount must be greater than zero");
     }
+
+    await bidRepository.deleteCancelledBidsForDate(userId, tomorrow);
 
     const bid = await bidRepository.create({
       user_id: userId,
       amount,
       bidding_date: tomorrow,
-      status: 'active'
+      status: "active",
     });
 
     return {
       bid,
-      message: 'Bid placed successfully. Bidding closes at 6 PM. Winner announced at midnight.'
+      message:
+        "Bid placed successfully. Bidding closes at 6 PM. Winner announced at midnight.",
     };
   }
 
   async updateBid(userId, newAmount) {
-    // Check if bidding is still open
     this._checkBiddingOpen();
 
     const tomorrow = this._getTomorrowDate();
 
-    // Find existing bid
-    const existingBid = await bidRepository.findUserBidForDate(userId, tomorrow);
+    const existingBid = await bidRepository.findUserBidForDate(
+      userId,
+      tomorrow
+    );
     if (!existingBid) {
-      throw new Error('You do not have an active bid to update. Place a new bid first.');
+      throw new Error(
+        "You do not have an active bid to update. Place a new bid first."
+      );
     }
 
     if (newAmount <= existingBid.amount) {
-      throw new Error(`New bid must be higher than your current bid of £${existingBid.amount}. Bids can only be increased, not decreased.`);
+      throw new Error(
+        `New bid must be higher than your current bid of £${existingBid.amount}. Bids can only be increased, not decreased.`
+      );
     }
 
-    const updatedBid = await bidRepository.updateBidAmount(existingBid.id, newAmount);
+    const updatedBid = await bidRepository.updateBidAmount(
+      existingBid.id,
+      newAmount
+    );
 
     return {
       bid: updatedBid,
-      message: 'Bid updated successfully. Bids can only be increased.'
+      message: "Bid updated successfully. Bids can only be increased.",
     };
   }
 
@@ -69,15 +84,15 @@ class BiddingService {
 
     const bid = await bidRepository.findById(bidId);
     if (!bid || bid.user_id !== userId) {
-      throw new Error('Bid not found');
+      throw new Error("Bid not found");
     }
 
-    if (bid.status !== 'active') {
-      throw new Error('Only active bids can be cancelled');
+    if (bid.status !== "active") {
+      throw new Error("Only active bids can be cancelled");
     }
 
     await bidRepository.cancelBid(bidId, userId);
-    return { message: 'Bid cancelled successfully' };
+    return { message: "Bid cancelled successfully. You can place a new bid." };
   }
 
   async getBidStatus(userId) {
@@ -87,11 +102,12 @@ class BiddingService {
     if (!userBid) {
       return {
         hasBid: false,
-        message: 'You have not placed a bid for tomorrow\'s slot.',
+        message: "You have not placed a bid for tomorrow's slot.",
         biddingDate: tomorrow,
-        biddingOpen: this._isBiddingOpen()
+        biddingOpen: this._isBiddingOpen(),
       };
     }
+
     const isWinning = await bidRepository.isUserWinning(userId, tomorrow);
 
     return {
@@ -101,17 +117,20 @@ class BiddingService {
       status: userBid.status,
       isWinning,
       message: isWinning
-        ? 'You are currently in the winning position!'
-        : 'You are not currently winning. Consider increasing your bid.',
+        ? "You are currently in the winning position!"
+        : "You are not currently winning. Consider increasing your bid.",
       biddingDate: tomorrow,
-      biddingOpen: this._isBiddingOpen()
+      biddingOpen: this._isBiddingOpen(),
     };
   }
 
   async checkMonthlyLimit(userId) {
     const monthlyWins = await bidRepository.countMonthlyWins(userId);
-    const profileData = await profileRepository.getMonthlyAppearanceCount(userId);
+    const profileData = await profileRepository.getMonthlyAppearanceCount(
+      userId
+    );
 
+    // Max 3 wins per month, or 4 if attended a university event
     const maxAllowed = profileData?.attended_university_event
       ? config.maxMonthlyWins + 1
       : config.maxMonthlyWins;
@@ -121,11 +140,11 @@ class BiddingService {
         allowed: false,
         message: `You have reached the maximum of ${maxAllowed} wins this month.${
           !profileData?.attended_university_event
-            ? ' Attending a university event grants one additional slot.'
-            : ''
+            ? " Attending a university event grants one additional slot."
+            : ""
         }`,
         currentWins: monthlyWins,
-        maxWins: maxAllowed
+        maxWins: maxAllowed,
       };
     }
 
@@ -133,20 +152,18 @@ class BiddingService {
       allowed: true,
       currentWins: monthlyWins,
       maxWins: maxAllowed,
-      remaining: maxAllowed - monthlyWins
+      remaining: maxAllowed - monthlyWins,
     };
   }
 
   async selectDailyWinner() {
-    // At midnight, today's date IS the display date (bids were placed yesterday before 6 PM)
-    const today = new Date().toISOString().split('T')[0];
-
+    const today = new Date().toISOString().split("T")[0];
     console.log(`[BiddingService] Selecting winner for ${today}...`);
 
     const winningBid = await bidRepository.findHighestBidForDate(today);
 
     if (!winningBid) {
-      console.log('[BiddingService] No bids found for today.');
+      console.log("[BiddingService] No bids found for today.");
       return null;
     }
 
@@ -155,29 +172,31 @@ class BiddingService {
     await profileRepository.resetAlumniOfTheDay();
     await profileRepository.setAlumniOfTheDay(winningBid.user_id);
 
-    // Send notification to winner
     if (winningBid.user) {
       await emailService.sendBidNotification(
-        winningBid.user, 'won', winningBid.amount, today
+        winningBid.user,
+        "won",
+        winningBid.amount,
+        today
       );
     }
 
-    // Notify losers
     const allBids = await bidRepository.findAllBidsForDate(today);
     for (const bid of allBids) {
       if (bid.id !== winningBid.id && bid.user) {
         await emailService.sendBidNotification(
-          bid.user, 'lost', bid.amount, today
+          bid.user,
+          "lost",
+          bid.amount,
+          today
         );
       }
     }
 
-    console.log(`[BiddingService] Winner: User ${winningBid.user_id} with £${winningBid.amount}`);
-
-    return {
-      winner: winningBid,
-      date: today
-    };
+    console.log(
+      `[BiddingService] Winner: User ${winningBid.user_id} with £${winningBid.amount}`
+    );
+    return { winner: winningBid, date: today };
   }
 
   async getUserBidHistory(userId, page = 1) {
@@ -190,20 +209,21 @@ class BiddingService {
 
   _checkBiddingOpen() {
     if (!this._isBiddingOpen()) {
-      throw new Error('Bidding is closed for today. Bidding opens again tomorrow and closes at 6 PM.');
+      throw new Error(
+        "Bidding is closed for today. Bidding opens again tomorrow and closes at 6 PM."
+      );
     }
   }
 
   _isBiddingOpen() {
     const now = new Date();
-    const currentHour = now.getHours();
-    return currentHour < config.biddingCutoffHour; // Before 6 PM 
+    return now.getHours() < config.biddingCutoffHour;
   }
 
   _getTomorrowDate() {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow.toISOString().split('T')[0];
+    return tomorrow.toISOString().split("T")[0];
   }
 }
 

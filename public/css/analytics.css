@@ -7,7 +7,7 @@
 }
 .stat-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
 }
 .stat-icon {
   font-size: 2rem;
@@ -26,7 +26,6 @@
   letter-spacing: 0.5px;
 }
 
-/* Chart containers need a fixed height for Chart.js to render properly */
 .chart-container {
   position: relative;
   height: 320px;
@@ -36,10 +35,35 @@
   height: 400px;
 }
 
-/* Card hover effects */
 .card.shadow-sm {
   transition: box-shadow 0.2s ease;
 }
 .card.shadow-sm:hover {
-  box-shadow: 0 6px 20px rgba(0,0,0,0.08) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.scroll-panel {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.alumni-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.alumni-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.severity-critical {
+  background: #fff5f5;
+  border-left: 3px solid #dc3545;
+}
+.severity-significant {
+  background: #fff8e1;
+  border-left: 3px solid #ffc107;
+}
+.severity-emerging {
+  background: #f8f9fa;
+  border-left: 3px solid #dee2e6;
 }

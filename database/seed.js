@@ -76,14 +76,6 @@ async function seed() {
         role: "alumni",
       },
       {
-        email: "admin@westminster.ac.uk",
-        password: hashedPassword,
-        first_name: "Admin",
-        last_name: "User",
-        is_email_verified: true,
-        role: "admin",
-      },
-      {
         email: "dev@westminster.ac.uk",
         password: hashedPassword,
         first_name: "Developer",
@@ -154,7 +146,6 @@ async function seed() {
         is_profile_complete: true,
       },
       { user_id: users[6].id },
-      { user_id: users[7].id },
     ]);
 
     await Degree.bulkCreate([
@@ -485,7 +476,7 @@ async function seed() {
 
     await ApiKey.bulkCreate([
       {
-        user_id: users[7].id,
+        user_id: users[6].id,
         key: `alumni_api_${arKey}`,
         name: "AR Client Key",
         client_type: "ar_app",
@@ -493,7 +484,7 @@ async function seed() {
         is_active: true,
       },
       {
-        user_id: users[7].id,
+        user_id: users[6].id,
         key: `alumni_api_${analyticsKey}`,
         name: "Analytics Dashboard Key",
         client_type: "analytics_dashboard",
@@ -501,7 +492,7 @@ async function seed() {
         is_active: true,
       },
       {
-        user_id: users[7].id,
+        user_id: users[6].id,
         key: `alumni_api_${fullKey}`,
         name: "Full Access Key",
         client_type: "full_access",
@@ -532,7 +523,6 @@ async function seed() {
     console.log("  Alumni 4:  bob.patel@westminster.ac.uk / Test@1234");
     console.log("  Alumni 5:  charlie.wang@westminster.ac.uk / Test@1234");
     console.log("  Alumni 6:  diana.silva@westminster.ac.uk / Test@1234");
-    console.log("  Admin:     admin@westminster.ac.uk / Test@1234");
     console.log("  Developer: dev@westminster.ac.uk / Test@1234");
     console.log(`\nAPI Keys (scoped):`);
     console.log(`  AR App Key:        alumni_api_${arKey}`);

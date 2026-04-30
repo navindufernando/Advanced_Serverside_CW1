@@ -1,33 +1,35 @@
-<div class="row justify-content-center">
-  <div class="col-md-6 col-lg-5">
-    <div class="card shadow">
-      <div class="card-body p-4">
-        <h2 class="text-center mb-4"><i class="bi bi-box-arrow-in-right"></i> Login</h2>
-
-        <form action="/auth/login" method="POST">
-          <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
-          <div class="mb-3">
-            <label for="email" class="form-label">Email Address</label>
-            <input type="email" class="form-control" id="email" name="email"
-                   value="<%= typeof formData !== 'undefined' && formData.email ? formData.email : '' %>"
-                   required>
-          </div>
-
-          <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input type="password" class="form-control" id="password" name="password" required>
-          </div>
-
-          <button type="submit" class="btn btn-primary w-100 mb-3">
-            <i class="bi bi-box-arrow-in-right"></i> Login
-          </button>
-        </form>
-
-        <div class="text-center">
-          <p><a href="/auth/forgot-password">Forgot your password?</a></p>
-          <p><a href="/auth/resend-verification">Resend verification email</a></p>
-          <p class="mb-0">Don't have an account? <a href="/auth/register">Register here</a></p>
+<div class="auth-card">
+  <div class="card">
+    <div class="card-body">
+      <div class="text-center mb-4">
+        <div style="width:56px;height:56px;border-radius:var(--radius-md);background:var(--primary-light);display:inline-flex;align-items:center;justify-content:center;margin-bottom:0.75rem;">
+          <i class="bi bi-box-arrow-in-right" style="font-size:1.5rem;color:var(--primary);"></i>
         </div>
+        <h2>Welcome back</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">Sign in to your alumni account</p>
+      </div>
+
+      <form action="/auth/login" method="POST">
+        <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="email" name="email" value="<%= typeof formData !== 'undefined' && formData.email ? formData.email : '' %>" placeholder="yourname@westminster.ac.uk" required>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-3" style="padding:0.65rem;">
+          <i class="bi bi-arrow-right"></i> Sign In
+        </button>
+      </form>
+
+      <div class="text-center" style="font-size:0.85rem;">
+        <p style="margin-bottom:0.4rem;"><a href="/auth/forgot-password" style="color:var(--primary);text-decoration:none;font-weight:600;">Forgot your password?</a></p>
+        <p style="margin-bottom:0.4rem;"><a href="/auth/resend-verification" style="color:var(--text-muted);text-decoration:none;">Resend verification email</a></p>
+        <p style="margin:0;color:var(--text-muted);">Don't have an account? <a href="/auth/register" style="color:var(--primary);text-decoration:none;font-weight:600;">Register</a></p>
       </div>
     </div>
   </div>
