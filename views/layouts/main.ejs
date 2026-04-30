@@ -23,15 +23,22 @@
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto">
           <% if (typeof isAuthenticated !== 'undefined' && isAuthenticated) { %>
+
           <li class="nav-item">
             <a class="nav-link" href="/profile/dashboard"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
           </li>
+
+          <%/* ALUMNI-ONLY: Profile and Bidding */%>
+          <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'alumni') { %>
           <li class="nav-item">
             <a class="nav-link" href="/profile/edit"><i class="bi bi-person-fill"></i> Profile</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="/bidding"><i class="bi bi-lightning-charge-fill"></i> Bidding</a>
           </li>
+          <% } %>
+
+          <%/* BOTH: Analytics (View Alumni + View Trends) */%>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
               <i class="bi bi-bar-chart-fill"></i> Analytics
@@ -47,9 +54,17 @@
               <li><a class="dropdown-item" href="/analytics/export"><i class="bi bi-cloud-download"></i> Export Reports</a></li>
             </ul>
           </li>
+
+          <%/* DEVELOPER-ONLY: API Keys and API Docs */%>
+          <% if (typeof currentUser !== 'undefined' && currentUser && (currentUser.role === 'developer' || currentUser.role === 'admin')) { %>
           <li class="nav-item">
             <a class="nav-link" href="/developer"><i class="bi bi-braces"></i> API Keys</a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/api-docs" target="_blank"><i class="bi bi-file-code"></i> API Docs</a>
+          </li>
+          <% } %>
+
           <% } %>
         </ul>
         <ul class="navbar-nav">
@@ -58,6 +73,7 @@
             <span class="nav-link text-light" style="font-size:0.8rem;opacity:0.8;">
               <i class="bi bi-person-circle"></i>
               <%= typeof currentUser !== 'undefined' && currentUser ? currentUser.firstName + ' ' + currentUser.lastName : '' %>
+              <span class="badge bg-secondary ms-1" style="font-size:0.65rem;"><%= currentUser ? currentUser.role : '' %></span>
             </span>
           </li>
           <li class="nav-item">
@@ -118,7 +134,6 @@
     <div class="container text-center">
       <p class="mb-1" style="font-size:0.8rem;">&copy; <%= new Date().getFullYear() %> Phantasmagoria Ltd - Alumni Influencers Platform</p>
       <p class="mb-0 text-muted" style="font-size:0.75rem;">University of Eastminster</p>
-      <p class="mb-0"><a href="/api-docs" class="text-info text-decoration-none" style="font-size:0.8rem;">API Documentation</a></p>
     </div>
   </footer>
 
