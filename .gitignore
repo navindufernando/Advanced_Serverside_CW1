@@ -1,5 +1,12 @@
 node_modules/
 .env
+.env.*
+!.env.example
+secrets/
+config/secrets.*
+config/local.*
+*.pem
+*.key
 public/uploads/profiles/*
 !public/uploads/profiles/.gitkeep
 *.log
